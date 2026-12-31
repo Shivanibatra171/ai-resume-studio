@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder — AI Resume Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="print-resume">
+  <div id="appNav"></div>
+
+  <main class="container-wide">
+    <!-- Top Builder Action Bar -->
+    <div class="builder-toolbar no-print">
+      <div class="builder-toolbar-group" style="flex:1; min-width:260px;">
+        <select id="profileSelect" aria-label="Select saved resume" style="max-width:230px;"></select>
+        <input type="text" id="resumeTitleInput" placeholder="Resume title (e.g., Full-Stack 2026)" style="max-width:240px;">
+        <span class="small muted" id="saveStatus">Ready</span>
+      </div>
+
+      <div class="builder-toolbar-group">
+        <button type="button" class="btn btn-sm btn-secondary" id="newResumeBtn">+ New</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="loadSampleBtn" title="Load an editable sample resume to test templates">Sample</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="exportJsonBtn">Export JSON</button>
+        <label class="btn btn-sm btn-secondary" style="margin:0; cursor:pointer;">
+          Import JSON
+          <input type="file" id="importJsonInput" accept=".json" style="display:none;">
+        </label>
+        <button type="button" class="btn btn-sm btn-danger" id="deleteResumeBtn">Delete</button>
+        <button type="button" class="btn btn-sm btn-primary" id="saveResumeBtn">Save</button>
+      </div>
+    </div>
+
+    <div class="builder-layout">
+      <!-- Left: Structured Editor -->
+      <section class="card builder-editor no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <div>
+            <h1 style="font-size:1.2rem;">Resume Editor</h1>
+            <p class="small muted">All changes preview live on the right. Save regularly to persist.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-ai" id="aiPolishAllBtn">AI Polish Resume</button>
+        </div>
+
+        <div class="tabs" id="editorTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="personal">Personal</button>
+          <button type="button" class="tab-btn" data-tab="experience">Experience</button>
+          <button type="button" class="tab-btn" data-tab="education">Education</button>
+          <button type="button" class="tab-btn" data-tab="skills">Skills</button>
+          <button type="button" class="tab-btn" data-tab="projects">Projects</button>
+          <button type="button" class="tab-btn" data-tab="certifications">Certifications</button>
+        </div>
+
+        <div id="tabContent"></div>
+      </section>
+
+      <!-- Right: Live Template Preview -->
+      <section class="preview-sticky">
+        <div class="preview-controls no-print">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <select id="templateSelect" aria-label="Resume template" style="width:auto;">
+              <option value="classic">Classic Professional</option>
+              <option value="modern">Modern Minimal</option>
+              <option value="executive">Executive Split</option>
+            </select>
+            <select id="fontScaleSelect" aria-label="Font size" style="width:auto;">
+              <option value="compact">Compact</option>
+              <option value="standard" selected>Standard</option>
+              <option value="comfortable">Comfortable</option>
+            </select>
+            <div class="swatch-group" id="accentSwatches" aria-label="Accent color">
+              <button type="button" class="swatch active" data-color="#1e3a8a" style="background:#1e3a8a;" title="Navy"></button>
+              <button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a;" title="Charcoal"></button>
+              <button type="button" class="swatch" data-color="#065f46" style="background:#065f46;" title="Emerald"></button>
+              <button type="button" class="swatch" data-color="#7f1d1d" style="background:#7f1d1d;" title="Burgundy"></button>
+              <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb;" title="Royal Blue"></button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-secondary" id="matchBuilderBtn">Match vs JD</button>
+            <button type="button" class="btn btn-sm btn-primary" id="downloadPdfBtn">Download PDF</button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <article id="resumePreview" class="resume-sheet tpl-classic font-standard"></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="analyzer-core.js"></script>
+  <script src="api-client.js"></script>
+  <script src="nav.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

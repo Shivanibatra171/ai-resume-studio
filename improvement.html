@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Improvement Checklist — AI Resume Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="print-checklist">
+  <div id="appNav"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Resume Improvement Checklist</h1>
+        <p id="improveSubtitle">Actionable, honest improvements tailored to your latest analysis.</p>
+      </div>
+      <div class="header-actions no-print">
+        <a href="analysis.html" class="btn btn-secondary">&larr; Back to Analysis</a>
+        <a href="builder.html" class="btn btn-secondary">Edit in Builder</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Download Checklist (PDF)</button>
+      </div>
+    </div>
+
+    <div id="improveEmpty" class="card" style="display:none;">
+      <div class="empty-state">
+        <strong>No analysis found to generate a checklist</strong>
+        Run a resume analysis first from the Dashboard or JD Matcher.
+        <div style="margin-top:14px;">
+          <a href="index.html" class="btn btn-primary">Go to Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="improveContent" style="display:none;">
+      <div class="grid-2" style="margin-bottom:16px;">
+        <section class="card">
+          <h2 class="card-title">Priority Action Tips</h2>
+          <p class="card-subtitle">Concrete improvements based on your target role and ATS checks</p>
+          <ul id="tips" class="clean-list"></ul>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Missing Target Skills</h2>
+          <p class="card-subtitle">Only include skills on your resume that you genuinely know or have practiced</p>
+          <ul id="suggestedSkills" class="chips" style="list-style:none; padding:0; margin:0;"></ul>
+          <div class="alert alert-info" style="margin-top:14px;">
+            <strong>Integrity reminder:</strong> Never fabricate experience, degrees, or proficiency. If a required skill is missing, consider completing a small real project or course before listing it.
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2 class="card-title">Weak-to-Strong Action Verb Upgrades</h2>
+          <p class="card-subtitle">Found in your uploaded or built resume</p>
+          <div id="verbUpgrades"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">ATS Formatting Checklist</h2>
+          <p class="card-subtitle">Best practices for automated resume screening</p>
+          <ul class="check-list" id="atsBestPractices"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    AI-Powered Resume Builder &amp; Job Matcher &bull; Printable checklist view.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="analyzer-core.js"></script>
+  <script src="api-client.js"></script>
+  <script src="nav.js"></script>
+  <script src="improve.js"></script>
+</body>
+</html>

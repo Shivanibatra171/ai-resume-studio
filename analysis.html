@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analysis Report — AI Resume Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appNav"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Resume Analysis Report</h1>
+        <p id="analysisSubtitle">Skill match breakdown, ATS readability checks, and improvement signals.</p>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary">&larr; Dashboard</a>
+        <a href="matcher.html" class="btn btn-secondary">Match New JD</a>
+        <a href="improvement.html" class="btn btn-primary">View Improvement Checklist &rarr;</a>
+      </div>
+    </div>
+
+    <div id="emptyNotice" class="card" style="display:none;">
+      <div class="empty-state">
+        <strong>No analysis data found yet</strong>
+        Upload a resume from the Dashboard or run a Job Description match to view your report.
+        <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <a href="index.html" class="btn btn-primary">Go to Dashboard</a>
+          <a href="matcher.html" class="btn btn-secondary">Open JD Matcher</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="reportContent" style="display:none;">
+      <!-- Score Hero -->
+      <section class="card" style="margin-bottom:16px;">
+        <div class="score-hero">
+          <div class="score-ring" id="scoreRing">
+            <strong id="percentage">0%</strong>
+            <span>Match</span>
+          </div>
+          <div style="flex:1; min-width:220px;">
+            <h2 id="roleHeading" style="font-size:1.25rem; margin-bottom:4px;">Role Analysis</h2>
+            <p class="note" id="methodNote"></p>
+            <div class="progress-track lg" style="margin-top:12px;">
+              <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <p class="small muted" id="weightsNote" style="margin-top:6px;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Breakdown Metrics -->
+      <section class="grid-4" style="margin-bottom:16px;">
+        <div class="stat-card">
+          <div class="stat-label">Skills Match</div>
+          <div class="stat-value" id="metricSkills">0%</div>
+          <div class="stat-meta" id="metricSkillsSub">0 matched</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">JD Keywords</div>
+          <div class="stat-value" id="metricKeywords">&mdash;</div>
+          <div class="stat-meta" id="metricKeywordsSub">Role preset mode</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Section Coverage</div>
+          <div class="stat-value" id="metricSections">0%</div>
+          <div class="stat-meta">Core ATS sections</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ATS Score</div>
+          <div class="stat-value" id="metricATS">0%</div>
+          <div class="stat-meta" id="metricWords">0 words</div>
+        </div>
+      </section>
+
+      <!-- Matched & Missing Skills -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <section class="card">
+          <h3 class="card-title">Matched Skills</h3>
+          <p class="card-subtitle">Skills genuinely detected in your resume using word-boundary matching</p>
+          <div id="matchedSkills" class="chips"></div>
+          <p id="strengths" class="note" style="margin-top:12px;"></p>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">Missing Skills</h3>
+          <p class="card-subtitle">Only add these to your resume if you actually possess or have practiced them</p>
+          <ul id="missingSkills" class="chips" style="list-style:none; padding:0; margin:0;"></ul>
+          <p id="weaknesses" class="note" style="margin-top:12px;"></p>
+        </section>
+      </div>
+
+      <!-- Optional JD Keywords -->
+      <section class="card" id="keywordsCard" style="display:none; margin-bottom:16px;">
+        <h3 class="card-title">Job Description Keyword Overlap</h3>
+        <p class="card-subtitle">Important terms extracted from the pasted job description</p>
+        <div class="grid-2">
+          <div>
+            <div class="small" style="font-weight:600; margin-bottom:6px; color:var(--success);">Present Keywords</div>
+            <div id="matchedKeywords" class="chips"></div>
+          </div>
+          <div>
+            <div class="small" style="font-weight:600; margin-bottom:6px; color:var(--danger);">Missing Keywords</div>
+            <div id="missingKeywords" class="chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATS Readability & Weak Phrases -->
+      <div class="grid-2">
+        <section class="card">
+          <h3 class="card-title">ATS Readability Checks</h3>
+          <p class="card-subtitle">Automated checks for structure, contact details, length, and metrics</p>
+          <ul id="atsChecklist" class="check-list"></ul>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">Writing &amp; Action Verb Audit</h3>
+          <p class="card-subtitle">Deterministic detection of passive phrasing and strong verbs</p>
+          <div id="writingAudit"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    AI-Powered Resume Builder &amp; Job Matcher &bull; Algorithmic report &mdash; zero fabricated claims.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="analyzer-core.js"></script>
+  <script src="api-client.js"></script>
+  <script src="nav.js"></script>
+  <script src="analysis.js"></script>
+</body>
+</html>

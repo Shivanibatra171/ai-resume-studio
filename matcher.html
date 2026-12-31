@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Description Matcher — AI Resume Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appNav"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Job Description Matcher &amp; ATS Optimizer</h1>
+        <p>Compare your resume against any real job posting for honest skill gaps, missing keywords, and ATS checks.</p>
+      </div>
+      <div class="header-actions">
+        <a href="builder.html" class="btn btn-secondary">Edit Resume</a>
+        <a href="analysis.html" class="btn btn-secondary">Latest Report</a>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <!-- Resume Input Card -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title">1. Your Resume</h2>
+            <p class="small muted">Upload a file, use a saved profile, or paste text</p>
+          </div>
+          <select id="savedResumePicker" style="width:auto; max-width:200px;" aria-label="Load saved resume">
+            <option value="">Load saved resume...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="matcherResumeFile">Upload Resume File (.txt, .pdf, .docx)</label>
+          <input type="file" id="matcherResumeFile" accept=".txt,.md,.pdf,.docx,.doc">
+        </div>
+
+        <div class="field">
+          <label for="matcherResumeText">Resume Text</label>
+          <textarea id="matcherResumeText" style="min-height:220px;" placeholder="Paste your resume text here, upload a file above, or select a saved resume..."></textarea>
+        </div>
+      </section>
+
+      <!-- Job Description Input Card -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title">2. Job Description</h2>
+            <p class="small muted">Paste a job posting, upload it, or try a sample role</p>
+          </div>
+          <select id="sampleJdPicker" style="width:auto; max-width:200px;" aria-label="Load sample job description">
+            <option value="">Load sample JD...</option>
+            <option value="full_stack_developer">Sample: Full-Stack Dev</option>
+            <option value="data_scientist">Sample: Data Scientist</option>
+            <option value="ai_engineer">Sample: AI Engineer</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="matcherJobTitle">Job Title (optional label)</label>
+          <input type="text" id="matcherJobTitle" placeholder="e.g., Junior Software Engineer">
+        </div>
+
+        <div class="field">
+          <label for="matcherJdFile">Upload Job Description (.txt, .pdf, .docx)</label>
+          <input type="file" id="matcherJdFile" accept=".txt,.md,.pdf,.docx,.doc">
+        </div>
+
+        <div class="field">
+          <label for="matcherJdText">Job Description Text</label>
+          <textarea id="matcherJdText" style="min-height:155px;" placeholder="Paste the full job requirements, skills, and responsibilities here..."></textarea>
+        </div>
+      </section>
+    </div>
+
+    <div id="matcherError" class="alert alert-danger" style="display:none; margin-bottom:14px;"></div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:22px;">
+      <button type="button" id="runMatchBtn" class="btn btn-primary">Compare Resume &amp; Job Description</button>
+      <button type="button" id="runAiJdBtn" class="btn btn-ai">AI Deep Review (Optional)</button>
+      <span class="small muted">Comparison is deterministic (word-boundary NLP) &mdash; zero hardcoded scores.</span>
+    </div>
+
+    <!-- Results Container -->
+    <div id="matchResults" style="display:none;">
+      <section class="card" style="margin-bottom:16px;">
+        <div class="score-hero">
+          <div class="score-ring" id="mScoreRing">
+            <strong id="mScoreVal">0%</strong>
+            <span>Match</span>
+          </div>
+          <div style="flex:1; min-width:240px;">
+            <h2 id="mTitle" style="font-size:1.25rem;">Match Breakdown</h2>
+            <p class="small muted" id="mMethodNote" style="margin-top:3px;"></p>
+            <div class="grid-3" style="margin-top:12px;">
+              <div>
+                <div class="small" style="font-weight:600;">Skills <span id="mSkillPct">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="mSkillBar"></div></div>
+              </div>
+              <div>
+                <div class="small" style="font-weight:600;">JD Keywords <span id="mKwPct">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="mKwBar"></div></div>
+              </div>
+              <div>
+                <div class="small" style="font-weight:600;">ATS Ready <span id="mAtsPct">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="mAtsBar"></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a href="analysis.html" class="btn btn-sm btn-secondary">Full Report</a>
+            <a href="improvement.html" class="btn btn-sm btn-primary">Action Checklist</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <section class="card">
+          <h3 class="card-title">Matched Skills</h3>
+          <div id="mMatchedSkills" class="chips" style="margin-top:10px;"></div>
+          <h4 class="small muted" style="margin:14px 0 6px;">Matched Keywords</h4>
+          <div id="mMatchedKeywords" class="chips"></div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">Missing Skills &amp; Keywords</h3>
+          <p class="small muted" style="margin-bottom:10px;">Only add items that truthfully reflect your real skills and experience.</p>
+          <div id="mMissingSkills" class="chips"></div>
+          <h4 class="small muted" style="margin:14px 0 6px;">Missing JD Keywords</h4>
+          <div id="mMissingKeywords" class="chips"></div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-bottom:16px;">
+        <h3 class="card-title">Optimization Suggestions</h3>
+        <ul id="mSuggestions" class="clean-list" style="margin-top:10px;"></ul>
+      </section>
+
+      <section class="card" id="aiReviewCard" style="display:none;">
+        <h3 class="card-title" id="aiReviewTitle">AI Deep Review</h3>
+        <div id="aiReviewBody" style="margin-top:10px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    AI-Powered Resume Builder &amp; Job Matcher &bull; Real comparison engine &mdash; honest feedback only.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+
+  <script src="data.js"></script>
+  <script src="analyzer-core.js"></script>
+  <script src="file-parser.js"></script>
+  <script src="api-client.js"></script>
+  <script src="nav.js"></script>
+  <script src="matcher.js"></script>
+</body>
+</html>

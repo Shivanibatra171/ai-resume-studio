@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Studio — Dashboard & Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appNav"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Resume Studio Dashboard</h1>
+        <p>Build ATS-friendly resumes, match against real job descriptions, and review honest optimization feedback.</p>
+      </div>
+      <div class="header-actions">
+        <a href="builder.html" class="btn btn-primary">+ Create Resume</a>
+        <a href="matcher.html" class="btn btn-secondary">JD Matcher</a>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 20px;">
+      <div class="stat-card">
+        <div class="stat-label">Saved Resumes</div>
+        <div class="stat-value" id="statResumes">0</div>
+        <div class="stat-meta" id="statStorageMeta">Checking storage...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Analyses Run</div>
+        <div class="stat-value" id="statAnalyses">0</div>
+        <div class="stat-meta">Saved comparison reports</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Latest Match Score</div>
+        <div class="stat-value" id="statLatestScore">&mdash;</div>
+        <div class="stat-meta" id="statLatestRole">No analysis yet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AI Writing Assistant</div>
+        <div class="stat-value" id="statAIStatus" style="font-size:1.15rem; padding-top:6px;">Checking...</div>
+        <div class="stat-meta" id="statAIMeta">Server-side only</div>
+      </div>
+    </div>
+
+    <div class="grid-main-side">
+      <!-- Quick Resume Analyzer (Preserved & Upgraded Core Flow) -->
+      <section class="card">
+        <h2 class="card-title">Quick Resume Analyzer</h2>
+        <p class="card-subtitle">Upload a resume (.txt, .pdf, or .docx) and select a target role for instant ATS and skill-gap analysis.</p>
+
+        <div class="field">
+          <label for="resumeFile">Resume File</label>
+          <div class="file-drop" id="fileDropZone">
+            <div style="font-weight:600; font-size:0.9rem;">Drop your resume here or choose a file</div>
+            <div class="small muted">Supports text-based PDF, DOCX, TXT, and MD (max 10 MB)</div>
+            <input type="file" id="resumeFile" accept=".txt,.md,.pdf,.docx,.doc">
+          </div>
+          <div id="selectedFileInfo" class="small muted" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="field">
+          <label for="jobRole">Target Job Role</label>
+          <select id="jobRole">
+            <option value="">Select Job Role</option>
+          </select>
+        </div>
+
+        <div id="analyzerError" class="alert alert-danger" style="display:none; margin-bottom:12px;"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" id="analyzeBtn" class="btn btn-primary" onclick="analyzeResume()">Analyze Resume</button>
+          <a href="matcher.html" class="btn btn-secondary">Or Paste a Job Description</a>
+        </div>
+
+        <p class="note" style="margin-top:12px;">
+          Scores are calculated deterministically using word-boundary skill matching, section detection, and ATS checks &mdash; never hardcoded or fabricated.
+        </p>
+      </section>
+
+      <!-- Quick Workspace Actions & Saved Resumes -->
+      <aside class="stack">
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <h2 class="card-title">Your Resumes</h2>
+              <p class="small muted">Saved profiles ready to edit or export as PDF</p>
+            </div>
+            <a href="builder.html" class="btn btn-sm btn-secondary">New</a>
+          </div>
+          <div id="savedResumesList" class="item-list"></div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <h2 class="card-title">Recent Analyses</h2>
+              <p class="small muted">Click to review full breakdown</p>
+            </div>
+            <a href="matcher.html" class="btn btn-sm btn-ghost">Match JD</a>
+          </div>
+          <div id="recentAnalysesList" class="item-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    AI-Powered Resume Builder &amp; Job Matcher &bull; Privacy-first: API keys never leave the backend.
+  </footer>
+
+  <!-- Libraries for PDF & DOCX extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+
+  <script src="data.js"></script>
+  <script src="analyzer-core.js"></script>
+  <script src="file-parser.js"></script>
+  <script src="api-client.js"></script>
+  <script src="nav.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

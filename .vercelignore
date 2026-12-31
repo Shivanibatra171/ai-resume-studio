@@ -1,0 +1,8 @@
+.env
+data/
+__pycache__/
+*.pyc
+*.db
+.vscode/
+run.bat
+PROJECT_REPORT.md
